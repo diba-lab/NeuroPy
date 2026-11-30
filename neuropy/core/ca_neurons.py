@@ -264,6 +264,10 @@ class CaNeurons(DataWriter):
         recursive runs of this function.
         """
 
+        if len(unit_ids) == 0:
+            print(f'"unit_ids" is empty for {self.basedir}, no merging performed.')
+            return self
+
         if orig_unit_ids is None:
             orig_unit_ids = deepcopy(unit_ids)
 
@@ -522,7 +526,7 @@ class CaNeuronReg:
 
         if np.isnan(roi_edges1[0].get_xdata()).all():
             plt.cla()
-            ax[1].text(0, 0.5, "No ROI detected, all values 0 or NaN")
+            ax[1].text(0, 0.5, "No ROI detected in session 1, all values 0 or NaN")
 
         else:
             # Shift edges to overlay properly
