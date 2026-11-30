@@ -96,10 +96,14 @@ class CaNeurons(DataWriter):
         return pd.concat(event_times, axis=0).reset_index().drop(columns=["index"])
 
     def get_event_times(self):
-        delta_t = self.get_delta_t()
+        if "TTL_time" in self.t.keys():
+            t_aligned = self.t["TTL_time"].values
+        else:
+            t_aligned = self.get_delta_t()
+            print("Miniscope timestamps have not been aligned, using first recorded frame as timestamp 0")
         event_frame_df = self.get_event_frames()
-        starts_sec = delta_t[event_frame_df["starts"].values]
-        stops_sec = delta_t[event_frame_df["stops"].values]
+        starts_sec = t_aligned[event_frame_df["starts"].values]
+        stops_sec = t_aligned[event_frame_df["stops"].values]
 
         event_frame_df["starts (sec)"] = starts_sec
         event_frame_df["stops (sec)"] = stops_sec
