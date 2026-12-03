@@ -23,6 +23,7 @@ dependencies:
     - scikit-image
     - notebook
     - ipynbname
+    - natsorted
     # These are needed for reading in USV/WAV files
     - librosa
     - ffmpeg

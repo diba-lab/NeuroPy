@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from dateutil import tz
 import matplotlib.pyplot as plt
 from packaging.version import Version
+from natsort import natsorted
 
 
 class OESyncIO:
@@ -329,7 +330,7 @@ def get_timestamp_files(
         # print("OE version >= 0.6 detected, check timestamps. Could be off by factor = Sampling Rate")
         # ts_units = "seconds"  # timestamps.npy in 0.6.7 (and presumably all 0.6) is in seconds, NOT sample # (tha
         ts_file_str = "**/*sample_numbers.npy"
-    timestamps_list = sorted(basepath.glob(ts_file_str))
+    timestamps_list = natsorted(basepath.glob(ts_file_str))
 
     assert len(timestamps_list) > 0, "No timestamps.npy files found, check if files exist and if appropriate inputs are being used"
     continuous_bool = ["continuous" in str(file_name) for file_name in timestamps_list]
@@ -721,10 +722,10 @@ def get_settings_filename(child_dir):
         np.where(["experiment" in folder for folder in child_dir.parts])[0][0]
     ]
 
-    if expfolder[-1] == "1":
+    if expfolder.split("experiment")[-1] == "1":
         return "settings.xml"
     else:
-        return "settings_" + expfolder[10:] + ".xml"
+        return f"settings_{expfolder.split('experiment')[-1]}.xml"
 
 
 def LoadTTLEvents_full(
@@ -1003,5 +1004,5 @@ if __name__ == "__main__":
     # OE 0.5.3 with PhoTimestamp
     # start_time, prec = get_recording_start(Path('/data2/Trace_FC/Recording_Rats/Finn/2022_01_20_training/1_tone_habituation/2022-01-20_12-28-41/Record Node 104/experiment1/recording1'))
 
-    start_time, prec = get_recording_start(Path("/data2/Trace_FC/Recording_Rats/Django/2023_03_08_training/2_training/2023-03-08_12-15-15/Record Node 103/experiment1/recording1"))
-    print(f"start_time={start_time}, precision={prec}")
+    sync_df = create_sync_df('/data2/Trace_FC/Recording_Rats/Jyn/2022_06_17_training')
+    pass

@@ -21,6 +21,7 @@ dependencies:
     - scikit-image
     - notebook
     - ipynbname
+    - natsorted
     # May need to install pingouin via pip after the fact
     - pingouin
     # May need to install libgcc for linux distributions
