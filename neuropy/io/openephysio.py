@@ -44,6 +44,7 @@ def get_settings_file(experiment_or_recording_folder):
         assert False, "must enter any one of '.../Record Node ###', '.../experiment#', or '.../experiment#/recording#' folder"
 
     settings_path = sorted(node_folder.glob(f"**/{fname}"))
+    assert len(settings_path) == 0, f"More than one settings file named {fname} found in {node_folder}"
     return settings_path[0]
 
 
@@ -384,7 +385,7 @@ def load_all_ttl_events(
     :param kwargs: accepts all kwargs to load_ttl_events
     """
     basepath = Path(basepath)
-    TTLpaths = sorted(basepath.glob("**/TTL*"))  # get all TTL folders
+    TTLpaths = natsorted(basepath.glob("**/TTL*"))  # get all TTL folders
     # Grab corresponding continuous data folders
     exppaths = [file.parents[3] for file in TTLpaths]
 
@@ -684,7 +685,7 @@ def parse_sync_file(sync_file):
 
     except IndexError:  # Fill in from elsewhere if sync_messages missing info
         parent_dir = Path(sync_file).parent
-        timestamp_files = sorted(parent_dir.glob("**/continuous/**/timestamps.npy"))
+        timestamp_files = natsorted(parent_dir.glob("**/continuous/**/timestamps.npy"))
         assert len(timestamp_files) == 1, "Too many timestamps.npy files"
         sync_frame = np.load(timestamp_files[0])[0]
 
@@ -734,7 +735,7 @@ def LoadTTLEvents_full(
     """Load TTL in events recorded in binary format. Copied from https://github.com/open-ephys/analysis-tools
     Python3.Binary module for loading binary files and adjusted for TTL events. Keeps track of processor and other
     metadata, but probably too onerous for daily use"""
-    Files = sorted(glob(Folder + "/**/TTL_" + str(TTLport) + "/*.npy", recursive=True))
+    Files = natsorted(glob(Folder + "/**/TTL_" + str(TTLport) + "/*.npy", recursive=True))
     # InfoFiles = sorted(glob(Folder + '/*/*/structure.oebin'))
 
     event_data, timing_data = {}, {}
