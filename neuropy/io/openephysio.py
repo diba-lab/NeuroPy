@@ -44,7 +44,7 @@ def get_settings_file(experiment_or_recording_folder):
         assert False, "must enter any one of '.../Record Node ###', '.../experiment#', or '.../experiment#/recording#' folder"
 
     settings_path = sorted(node_folder.glob(f"**/{fname}"))
-    assert len(settings_path) == 0, f"More than one settings file named {fname} found in {node_folder}"
+    assert len(settings_path) == 1, f"More than one settings file named {fname} found in {node_folder}"
     return settings_path[0]
 
 
