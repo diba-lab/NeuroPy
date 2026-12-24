@@ -197,7 +197,7 @@ def plot_signal_heatmap(signal: Signal, ax=None, **kwargs):
 def plot_signal_w_epochs(signal, channel, epochs, ax=None, color=(0, 0.3, 0, 0.5)):
     """Plot a trace from a single electrode with epochs overlying it for quick sanity check
 
-    'yellow', [0.6, 0.6, 0] is yellow"""
+    The default color is green. Example new color codes for yellow: 'yellow', [0.6, 0.6, 0]"""
 
     if ax is None:
         _, ax = plt.subplots(figsize=(12, 3))
