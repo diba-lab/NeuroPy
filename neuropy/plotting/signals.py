@@ -194,14 +194,16 @@ def plot_signal_heatmap(signal: Signal, ax=None, **kwargs):
     )
 
 
-def plot_signal_w_epochs(signal, channel, epochs, ax=None):
-    """Plot a trace from a single electrode with epochs overlying it for quick sanity check"""
+def plot_signal_w_epochs(signal, channel, epochs, ax=None, color=(0, 0.3, 0, 0.5)):
+    """Plot a trace from a single electrode with epochs overlying it for quick sanity check
+
+    'yellow', [0.6, 0.6, 0] is yellow"""
 
     if ax is None:
         _, ax = plt.subplots(figsize=(12, 3))
     ax.plot(signal.time, signal.traces[channel])
 
     for start, stop in zip(epochs.starts, epochs.stops):
-        ax.axvspan(start, stop, color=[0, 0.3, 0, 0.5])
+        ax.axvspan(start, stop, color=color)
 
     return ax
